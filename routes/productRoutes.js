@@ -7,13 +7,10 @@ import {
     updateProduct, 
     deleteProduct 
 } from '../controllers/productController.js';
+import verifyToken from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
-// === DEFINISI MIDDLEWARE UPLOAD ===
-// Kita define dulu aturan mainnya.
-// 'upload.fields' itu dipake kalo kita mau upload beberapa file dengan key/name yang beda.
-// Disini kita bolehin field 'image' (wajib 1 file) dan 'video' (max 1 file).
 const uploadFields = upload.fields([
     { name: 'image', maxCount: 1 }, 
     { name: 'video', maxCount: 1 }
@@ -24,11 +21,11 @@ const uploadFields = upload.fields([
 router.get('/product', getProducts);
 router.get('/product/:id', getProductById);
 
-router.post('/product/', uploadFields, createProduct); 
+router.post('/product/', verifyToken,uploadFields, createProduct); 
 
-router.patch('/product/:id', uploadFields, updateProduct);
+router.patch('/product/:id', verifyToken, uploadFields, updateProduct);
 
 // DELETE: Gak butuh upload
-router.delete('/product/:id', deleteProduct);
+router.delete('/product/:id', verifyToken, deleteProduct);
 
 export default router;

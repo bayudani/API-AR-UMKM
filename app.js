@@ -8,6 +8,7 @@ import 'dotenv/config';
 import cors from 'cors';
 
 import productsRouter from './routes/productRoutes.js';
+import authRouter from './routes/authRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,6 +38,7 @@ app.get("/", (req, res) => {
 
 // === ROUTES ===
 app.use('/api', productsRouter);
+app.use('/api', authRouter);
 
 // === ERROR HANDLING ===
 app.use(function (err, req, res, next) {
