@@ -32,7 +32,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get("/", (req, res) => {
-  res.json({ message: "Welcome to the AR Organ API!" });
+  res.json({ message: "Welcome to the AR UMKM API!" });
 });
 
 // === ROUTES ===
