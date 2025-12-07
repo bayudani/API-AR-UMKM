@@ -34,7 +34,7 @@ export const createProduct = async (req, res) => {
     console.log("🔥 [DEBUG] Request Files:", req.files);
     // ======================
 
-    const { slug, name, price, description } = req.body;
+    const { slug, name, price, description,composition } = req.body;
 
     // Pastikan key-nya 'image', bukan 'imageFile' atau 'gambar'
     const imageFile = req.files?.['image']?.[0];
