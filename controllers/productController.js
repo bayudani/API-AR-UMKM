@@ -29,14 +29,11 @@ export const getProductById = async (req, res) => {
 
 // POST: Tambah produk + Upload Cloudinary
 export const createProduct = async (req, res) => {
-    // === DEBUGGING AREA ===
-    console.log("🔥 [DEBUG] Request Body (Text):", req.body);
-    console.log("🔥 [DEBUG] Request Files:", req.files);
-    // ======================
+    console.log(" [DEBUG] Request Body (Text):", req.body);
+    console.log(" [DEBUG] Request Files:", req.files);
 
     const { slug, name, price, description,composition } = req.body;
 
-    // Pastikan key-nya 'image', bukan 'imageFile' atau 'gambar'
     const imageFile = req.files?.['image']?.[0];
     const videoFile = req.files?.['video']?.[0];
 
@@ -60,7 +57,7 @@ export const createProduct = async (req, res) => {
         // 2. Upload Video (Opsional)
         let videoUrl = "";
         if (videoFile) {
-            console.log("🚀 Sedang upload video...");
+            console.log(" Sedang upload video...");
             const videoUpload = await uploadToCloudinary(videoFile.buffer, 'umkm_products', 'video');
             videoUrl = videoUpload.secure_url;
         }
