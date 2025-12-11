@@ -32,7 +32,7 @@ export const createProduct = async (req, res) => {
     console.log(" [DEBUG] Request Body (Text):", req.body);
     console.log(" [DEBUG] Request Files:", req.files);
 
-    const { slug, name, price, description,composition } = req.body;
+    const { slug, name, price, description,composition,has_ar } = req.body;
 
     const imageFile = req.files?.['image']?.[0];
     const videoFile = req.files?.['video']?.[0];
@@ -42,8 +42,9 @@ export const createProduct = async (req, res) => {
     if (!name) console.log("❌ Name kosong");
     if (!price) console.log("❌ Price kosong");
     if (!imageFile) console.log("❌ File Image gak ketemu/salah key");
+    if (!has_ar) console.log("❌ Has AR kosong");
 
-    if (!slug || !name || !price || !imageFile) {
+    if (!slug || !name || !price || !imageFile || has_ar === undefined) {
         return res.status(400).json({ status: 'fail', message: "Data wajib diisi (termasuk gambar)!" });
     }
 
@@ -71,7 +72,8 @@ export const createProduct = async (req, res) => {
                 description: description || "",
                 composition,
                 image_url: imageUrl,
-                video_url: videoUrl
+                video_url: videoUrl,
+                has_ar: has_ar === 'true' || has_ar === true
             }
         });
 
@@ -93,7 +95,7 @@ export const createProduct = async (req, res) => {
 // PATCH: Update produk
 export const updateProduct = async (req, res) => {
     const { id } = req.params;
-    const { slug, name, price, description, composition } = req.body;
+    const { slug, name, price, description, composition,has_ar } = req.body;
 
     const imageFile = req.files?.['image']?.[0];
     const videoFile = req.files?.['video']?.[0];
@@ -120,7 +122,8 @@ export const updateProduct = async (req, res) => {
             data: {
                 slug, name, price, description,composition,
                 image_url: finalImageUrl,
-                video_url: finalVideoUrl
+                video_url: finalVideoUrl,
+                has_ar: has_ar === 'true' || has_ar === true
             }
         });
 

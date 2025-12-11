@@ -18,6 +18,7 @@ model Product {
   composition String?
   video_url   String?
   image_url   String?
+  has_ar      Boolean @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
